@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>YOMA Voucher Draw</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{--dark:#1E4D2B;--mid:#3E7D23;--soft:#9AC23C;--pale:#EEF5E6;--gold:#F2C14E;--ink:#1B2B1F;--muted:#5B6B5E;--line:#DCE6D3;--bg:#F6F8F3;--red:#C62828;--card:#FFFFFF}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(1200px 600px at 20% 0%,#2C6440 0%,var(--dark) 55%,#14351E 100%)}
+.lg{width:100%;max-width:380px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:28px 24px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.lg img{width:64px;height:64px;border-radius:14px;background:#fff;padding:6px;display:block;margin:0 auto 12px}
+.lg h1{margin:0;text-align:center;font-family:'Space Grotesk',Inter,sans-serif;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.lg p{margin:4px 0 18px;text-align:center;color:#D6E5CC;font-size:14px}
+.lg label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+.lg input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font:inherit;outline:none}
+.lg input::placeholder{color:#CFE0C4}
+.lg input:focus{border-color:var(--gold)}
+.lg .go{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;background:var(--gold);color:var(--ink);font-weight:800;font-size:16px}
+.lg .go:disabled{opacity:.7;cursor:wait}
+.lg .err{min-height:20px;margin-top:12px;font-weight:700;color:#FFE1A6;font-size:14px;text-align:center}
+/* app */
+#app{display:none}
+body.in #login{display:none}body.in #app{display:block}
+header{background:var(--dark);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+header img{width:44px;height:44px;border-radius:10px;background:#fff;padding:4px;flex:0 0 auto}
+header h1{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;line-height:1.15}
+header .sub{color:#CFE0C4;font-size:13px}
+header .sp{flex:1}
+.out{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700}
+main.wrap{padding-top:22px;padding-bottom:40px}
+.hero{background:linear-gradient(135deg,#2C6440,var(--dark));color:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;right:-60px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:rgba(154,194,60,.18)}
+.hero .k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.hero h2{margin:4px 0 6px;font-family:'Space Grotesk',Inter,sans-serif;font-size:32px;line-height:1.05}
+.hero p{margin:0;color:#D6E5CC;font-size:14px;max-width:520px}
+.prize{position:relative;z-index:1;width:132px;height:132px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:6px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.prize b{font-family:'Space Grotesk',Inter,sans-serif;font-size:26px;line-height:1}
+.prize span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.st{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.st .l{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.st .v{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-weight:700;color:var(--dark);line-height:1.1;margin-top:4px}
+.st .s{font-size:12.5px;color:var(--muted)}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.panel h3{margin:0 0 4px;font-size:18px;color:var(--dark)}
+.hint{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.drum{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;min-height:150px;border-radius:16px;background:var(--pale);border:2px dashed var(--soft);padding:18px;text-align:center}
+.drum .big{font-family:'Space Grotesk',Inter,sans-serif;font-size:48px;font-weight:700;color:var(--dark);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.drum .cap{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.drum.spin .big{animation:pop .12s ease-in-out infinite alternate}
+@keyframes pop{from{transform:scale(.97)}to{transform:scale(1.03)}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.btn{border-radius:14px;padding:14px 22px;font-weight:800;font-size:16px;border:2px solid transparent;display:inline-flex;align-items:center;gap:8px}
+.btn.test{background:#fff;color:#8A4B08;border-color:#E9A23B}
+.btn.test:hover{background:#FFF6E8}
+.btn.real{background:var(--dark);color:#fff}
+.btn.real:hover{background:#163A20}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.confirm{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:#FDECEC;border:1.5px solid #F2B8B5;color:#7A1C1C}
+.confirm.on{display:block}
+.confirm p{margin:0 0 10px;font-weight:600}
+.confirm .row{display:flex;gap:10px;flex-wrap:wrap}
+.confirm .yes{background:var(--red);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800}
+.confirm .no{background:#fff;color:var(--ink);border:1.5px solid #E0C4C3;border-radius:12px;padding:11px 18px;font-weight:700}
+.msg{margin-top:12px;font-weight:700;color:var(--red);min-height:1em}
+.result{display:none;margin-top:18px;border-radius:18px;overflow:hidden;border:2px solid var(--dark)}
+.result.on{display:block;animation:rise .4s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.result .bar{padding:12px 16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.result.real .bar{background:var(--dark);color:var(--gold)}
+.result.test{border-color:#E9A23B}
+.result.test .bar{background:repeating-linear-gradient(135deg,#FFE7BF 0 14px,#FFD99A 14px 28px);color:#7A3E00}
+.result .who{padding:16px 16px 6px}
+.result .nm{font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;font-weight:700;color:var(--dark);line-height:1.1}
+.result .ph{font-size:20px;font-weight:800;margin-top:4px}
+.result .ph a{color:var(--mid);text-decoration:none}
+.result .meta{color:var(--muted);font-size:13.5px;margin-top:2px}
+.result dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin:10px 16px 16px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.result dt,.result dd{margin:0;padding:8px 12px;border-top:1px solid var(--line);font-size:13.5px}
+.result dt{color:var(--muted);background:#FAFCF8}
+.result dd{font-weight:600;word-break:break-word}
+.result dt:nth-of-type(1),.result dd:nth-of-type(1){border-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td a{color:var(--mid);font-weight:700;text-decoration:none}
+.empty{color:var(--muted);font-style:italic;padding:10px 0}
+.warn{background:#FFF6E0;border:1.5px solid #F0D58C;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:14px;display:none}
+.warn.on{display:block}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:18px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.prize{width:116px;height:116px}.prize b{font-size:23px}.hero h2{font-size:26px}.result dl{grid-template-columns:1fr}.result dd{border-top:0;padding-top:0}
+ .tw{overflow-x:auto}table{min-width:560px}}
+@media(prefers-reduced-motion:reduce){.drum.spin .big,.result.on{animation:none}}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="lg" id="lgForm" autocomplete="on">
+    <img src="logo.png" alt="Plant One Tree">
+    <h1>Voucher draw</h1>
+    <p>YOMA Lesotho · M2,500 grocery voucher</p>
+    <label for="lgUser">Username</label>
+    <input id="lgUser" type="email" autocomplete="username" placeholder="Email address" required>
+    <label for="lgPass">Password</label>
+    <input id="lgPass" type="password" autocomplete="current-password" placeholder="Password" required>
+    <button class="go" id="lgGo" type="submit">Sign in</button>
+    <div class="err" id="lgErr" role="alert"></div>
+  </form>
+</section>
+<div id="app">
+  <header><div class="wrap">
+    <img src="logo.png" alt="Plant One Tree">
+    <div><h1>YOMA Grocery Voucher Draw</h1><div class="sub">winners.plantonetree.eco · Plant One Tree &amp; UNICEF Lesotho</div></div>
+    <div class="sp"></div>
+    <button class="out" id="outBtn" type="button">Sign out</button>
+  </div></header>
+  <main class="wrap">
+    <div class="hero">
+      <div style="position:relative;z-index:1">
+        <div class="k">Lucky draw</div>
+        <h2>Win an M2,500 grocery voucher</h2>
+        <p>Everyone registered on the champion registration form or the Facebook form who has finished registering on YOMA. Each person counts once, and nobody can win twice.</p>
+      </div>
+      <div class="prize"><b>M2,500</b><span>grocery<br>voucher</span></div>
+    </div>
+    <div class="warn" id="warn"></div>
+    <div class="stats">
+      <div class="st"><div class="l">In the draw</div><div class="v" id="sIn">–</div><div class="s" id="sInS">&nbsp;</div></div>
+      <div class="st"><div class="l">Not finished on YOMA</div><div class="v" id="sNf">–</div><div class="s">not in the draw</div></div>
+      <div class="st"><div class="l">Same person twice</div><div class="v" id="sDup">–</div><div class="s">extra entries left out</div></div>
+      <div class="st"><div class="l">Winners so far</div><div class="v" id="sWon">–</div><div class="s">left out of new draws</div></div>
+    </div>
+    <div class="panel">
+      <h3>Draw a winner</h3>
+      <p class="hint"><b>Test draw</b> picks someone so you can try the page: nothing is saved and nobody is removed. <b>Real draw</b> picks the winner, saves them to your private winners sheet in Google Drive, and leaves them out of every later draw.</p>
+      <div class="drum" id="drum"><div class="cap" id="drumCap">Ready</div><div class="big" id="drumBig">–</div><div class="cap" id="drumSub">people in the draw</div></div>
+      <div class="btns">
+        <button class="btn test" id="testBtn" type="button">Test draw</button>
+        <button class="btn real" id="realBtn" type="button">Real draw</button>
+      </div>
+      <div class="confirm" id="confirm">
+        <p>This is the real draw. The winner will be saved and cannot win again. Draw now?</p>
+        <div class="row"><button class="yes" id="yesBtn" type="button">Yes, draw the real winner</button><button class="no" id="noBtn" type="button">Cancel</button></div>
+      </div>
+      <div class="msg" id="msg" role="alert"></div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <h3>Winners</h3>
+      <p class="hint" id="wHint">Only real draws are listed. They are kept in a private Google Sheet in your Drive, never on this website.</p>
+      <div class="tw"><table><thead><tr><th>Drawn</th><th>Winner</th><th>Phone</th><th>District</th><th>Form</th><th>Draw ID</th></tr></thead><tbody id="wBody"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div>
+    </div>
+    <div class="foot">Names and numbers load only after sign-in and are never stored on this page.</div>
+  </main>
+</div>
+<script>
+var API_URL='https://script.google.com/macros/s/AKfycbwISo6bMFGounem8DxNsdrViwoULTKfjFnw7SpBIideCE-n4ITwJS2qFj2gUPnkv33b/exec';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(n){return Number(n||0).toLocaleString('en-US');}
+function call(fn,args){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})
+    .then(function(r){return r.json();})
+    .then(function(j){if(j.error)throw new Error(j.error);return j.result;});
+}
+function getTok(){try{return sessionStorage.getItem('yomaDrawTok')||'';}catch(e){return '';}}
+function setTok(v){try{if(v)sessionStorage.setItem('yomaDrawTok',v);else sessionStorage.removeItem('yomaDrawTok');}catch(e){}}
+var TOKEN=getTok(),INFO=null,BUSY=false,SHOWN=false;
+function signedOut(msg){TOKEN='';setTok('');document.body.classList.remove('in');$('lgErr').textContent=msg||'';$('result').className='result';$('result').innerHTML='';}
+function failed(err){
+  var m=String(err&&err.message||err);
+  if(/SIGN_IN_NEEDED/.test(m)){signedOut('Please sign in again.');return;}
+  $('msg').textContent=/Failed to fetch|NetworkError/i.test(m)?'Could not reach the draw service. Check the internet connection and try again.':m;
+}
+$('lgForm').addEventListener('submit',function(ev){
+  ev.preventDefault();var b=$('lgGo');b.disabled=true;b.textContent='Signing in…';$('lgErr').textContent='';
+  call('login',[$('lgUser').value,$('lgPass').value]).then(function(t){
+    TOKEN=t;setTok(t);$('lgPass').value='';document.body.classList.add('in');load();
+  }).catch(function(e){$('lgErr').textContent=String(e.message||e);}).then(function(){b.disabled=false;b.textContent='Sign in';});
+});
+$('outBtn').addEventListener('click',function(){var t=TOKEN;signedOut('');if(t)call('logout',[t]).catch(function(){});});
+function load(){
+  $('msg').textContent='';
+  return call('winnersInfo',[TOKEN]).then(function(i){INFO=i;render();}).catch(failed);
+}
+function render(){
+  var i=INFO;if(!i)return;
+  $('sIn').textContent=num(i.inDraw);
+  $('sInS').textContent=num(i.counts.registration)+' champion form · '+num(i.counts.facebook)+' Facebook';
+  $('sNf').textContent=num(i.notFinished);$('sDup').textContent=num(i.duplicates);$('sWon').textContent=num(i.winners.length);
+  if(!BUSY&&!SHOWN){$('drumBig').textContent=num(i.inDraw);$('drumCap').textContent='Ready';$('drumSub').textContent='people in the draw';}
+  var w=$('warn');w.className='warn'+(i.errors&&i.errors.length?' on':'');w.textContent=i.errors&&i.errors.length?'Some answers could not be read: '+i.errors.join(' · '):'';
+  $('testBtn').disabled=$('realBtn').disabled=BUSY||!i.inDraw;
+  $('wBody').innerHTML=i.winners.length?i.winners.map(function(x){
+    return '<tr><td>'+esc(x.drawnAt)+'</td><td><b>'+esc(x.name)+'</b></td><td>'+(x.phone?'<a href="tel:'+esc(x.phone.replace(/[^\d+]/g,''))+'">'+esc(x.phone)+'</a>':'–')+'</td><td>'+esc(x.district)+'</td><td>'+esc(x.form)+'</td><td>'+esc(x.drawId)+'</td></tr>';
+  }).join(''):'<tr><td colspan="6" class="empty">No real draws yet.</td></tr>';
+  $('wHint').innerHTML='Only real draws are listed. They are kept in a private Google Sheet in your Drive, never on this website.'+(i.sheetUrl?' <a href="'+esc(i.sheetUrl)+'" target="_blank" rel="noopener">Open the winners sheet</a>':'');
+}
+function spin(ms){
+  var d=$('drum'),big=$('drumBig'),n=Math.max(1,INFO?INFO.inDraw:1),t0=Date.now();
+  d.classList.add('spin');$('drumCap').textContent='Drawing…';$('drumSub').textContent='picking one of '+num(n);
+  return new Promise(function(res){var iv=setInterval(function(){big.textContent='#'+(1+Math.floor(Math.random()*n));if(Date.now()-t0>=ms){clearInterval(iv);d.classList.remove('spin');res();}},70);});
+}
+function draw(mode){
+  if(BUSY)return;BUSY=true;SHOWN=false;$('msg').textContent='';$('confirm').classList.remove('on');
+  $('testBtn').disabled=$('realBtn').disabled=true;$('result').className='result';$('result').innerHTML='';
+  Promise.all([call('drawWinner',[TOKEN,mode]),spin(2600)]).then(function(a){
+    var r=a[0];SHOWN=true;show(r);$('drumCap').textContent=r.mode==='real'?'Winner':'Test pick';$('drumBig').textContent=r.name||'–';$('drumSub').textContent=r.district||'';
+    BUSY=false;return load();
+  }).catch(function(e){BUSY=false;$('drum').classList.remove('spin');render();failed(e);});
+}
+function show(r){
+  var real=r.mode==='real',el=$('result');
+  var tel=(r.phone||'').replace(/[^\d+]/g,'');
+  el.className='result on '+(real?'real':'test');
+  el.innerHTML='<div class="bar"><span>'+(real?'Winner · saved':'Test draw · not saved, nobody removed')+'</span><span>'+esc(r.drawId)+'</span></div>'+
+    '<div class="who"><div class="nm">'+esc(r.name||'(no name given)')+'</div>'+
+    '<div class="ph">'+(r.phone?'<a href="tel:'+esc(tel)+'">'+esc(r.phone)+'</a>':'No phone number given')+'</div>'+
+    '<div class="meta">'+esc(r.district)+' · '+esc(r.form)+' · drawn '+esc(r.drawnAt)+' from '+num(r.inDraw)+' people · '+esc(r.prize)+'</div></div>'+
+    '<dl>'+(r.details||[]).map(function(d){return '<dt>'+esc(d[0])+'</dt><dd>'+esc(d[1]||'–')+'</dd>';}).join('')+'</dl>';
+}
+$('testBtn').addEventListener('click',function(){draw('test');});
+$('realBtn').addEventListener('click',function(){if(!BUSY)$('confirm').classList.add('on');});
+$('noBtn').addEventListener('click',function(){$('confirm').classList.remove('on');});
+$('yesBtn').addEventListener('click',function(){draw('real');});
+if(TOKEN){document.body.classList.add('in');load();}
+</script>
+</body>
+</html>
